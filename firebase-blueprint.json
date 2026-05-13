@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "username": { "type": "string" },
+        "bio": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName"]
+    },
+    "Artwork": {
+      "title": "Artwork",
+      "description": "Digital artwork metadata and state",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "authorId": { "type": "string" },
+        "canvasData": { "type": "string", "description": "JSON string of Fabric.js canvas state" },
+        "thumbnailUrl": { "type": "string" },
+        "isPublic": { "type": "boolean" },
+        "categories": { "type": "array", "items": { "type": "string" } },
+        "likesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "authorId", "canvasData"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment on an artwork",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "artworkId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "artworks/{artworkId}": {
+      "schema": "Artwork",
+      "description": "All artworks"
+    },
+    "artworks/{artworkId}/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Comments on artworks"
+    },
+    "users/{userId}/favorites/{artworkId}": {
+      "schema": { "$ref": "#/entities/Artwork" },
+      "description": "User favorite artworks"
+    }
+  }
+}
